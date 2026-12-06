@@ -1,0 +1,17 @@
+# AWS Amplify Hosting build specification for the JTC Systems static site.
+# Zero dependencies: no npm install step is required.
+# Security headers: configure in the Amplify console (Hosting > Custom headers)
+# or add a customHeaders.yml; see README.md > Deployment > AWS Amplify.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - node --version
+    build:
+      commands:
+        - npm run check
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'

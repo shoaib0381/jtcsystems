@@ -1,0 +1,22 @@
+{
+  "name": "jtcsystems-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JTC Systems website — Predictive Intelligence & Multi-Agent Behavioral Simulation Platform. Zero-dependency static site generator with full SEO, AEO and GEO coverage.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/validate.mjs",
+    "check": "node scripts/build.mjs && node scripts/validate.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shoaib0381/jtcsystems.git"
+  },
+  "license": "UNLICENSED"
+}
