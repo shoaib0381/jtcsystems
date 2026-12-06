@@ -159,27 +159,27 @@ export default (ctx) => {
       {
         cards: [
           {
-            title: 'Grounded context only',
+            title: 'Grounded context only', icon: 'database',
             text: 'Each agent receives its own trait profile, relevant memory, and the scenario stimulus—nothing else. Agents never invent their own demographics, budgets, or preferences.',
           },
           {
-            title: 'Structured, schema-validated actions',
+            title: 'Structured, schema-validated actions', icon: 'check-circle',
             text: 'Agents return decisions through structured tool calls with fixed schemas. Malformed or out-of-range responses are rejected and resampled before they reach the simulation.',
           },
           {
-            title: 'Deterministic rules engine',
+            title: 'Deterministic rules engine', icon: 'scale',
             text: 'Budgets, inventory, availability, and channel access are enforced in code. An agent cannot buy what it cannot afford, find, or reach.',
           },
           {
-            title: 'Econometric priors',
+            title: 'Econometric priors', icon: 'chart',
             text: 'Discrete-choice models estimated from market data bound how far LLM reasoning can shift choice probabilities, preventing sycophantic or extreme behavior.',
           },
           {
-            title: 'Revealed choice, not stated opinion',
+            title: 'Revealed choice, not stated opinion', icon: 'eye',
             text: 'Agents are not asked whether they like an idea. They choose among realistic alternatives, including competitors and the option of buying nothing at all.',
           },
           {
-            title: 'Calibration and drift monitoring',
+            title: 'Calibration and drift monitoring', icon: 'refresh',
             text: 'Aggregate behavior is compared with historical baselines before results are released, and deviations beyond tolerance trigger recalibration.',
           },
         ],

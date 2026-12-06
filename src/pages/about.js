@@ -32,27 +32,27 @@ export default (ctx) => ({
     {
       cards: [
         {
-          title: 'Behavior over opinion',
+          title: 'Behavior over opinion', icon: 'eye',
           text: 'We model choices made under budgets, habits, and real alternatives, not answers given to polite questions.',
         },
         {
-          title: 'Joint distributions, not random personas',
+          title: 'Joint distributions, not random personas', icon: 'users',
           text: 'Agent traits are modeled together, so synthetic populations reproduce the correlations found in real markets instead of improbable trait combinations.',
         },
         {
-          title: 'Constraints before creativity',
+          title: 'Constraints before creativity', icon: 'lock',
           text: 'Language models add nuance inside hard economic and logical constraints. They never replace those constraints.',
         },
         {
-          title: 'Calibration over confidence',
+          title: 'Calibration over confidence', icon: 'target',
           text: 'Every population is backtested against known historical outcomes before it is trusted to forecast new ones.',
         },
         {
-          title: 'Uncertainty made explicit',
+          title: 'Uncertainty made explicit', icon: 'chart',
           text: 'We report probability distributions and confidence ranges, never single numbers presented as certainty.',
         },
         {
-          title: 'Privacy by construction',
+          title: 'Privacy by construction', icon: 'shield',
           text: 'Synthetic agents are generated from aggregated statistics and contain no personally identifiable information.',
         },
       ],

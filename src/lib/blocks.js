@@ -13,6 +13,7 @@
  * Every {h2} opens a <section aria-labelledby> that runs to the next {h2}.
  */
 import { escapeHtml, inlineHtml, inlineMarkdown, plainText, slugify } from './util.js';
+import { icon } from './icons.js';
 
 const attr = (v) => escapeHtml(v);
 
@@ -43,7 +44,7 @@ function cardsHtml(cards, ctx) {
   return `<div class="cards">${cards
     .map(
       (c) =>
-        `<article class="card"><h3>${inlineHtml(c.title, ctx)}</h3><p>${inlineHtml(c.text, ctx)}</p>${
+        `<article class="card">${c.icon ? `<span class="card-icon">${icon(c.icon)}</span>` : ''}<h3>${inlineHtml(c.title, ctx)}</h3><p>${inlineHtml(c.text, ctx)}</p>${
           c.href ? `<p class="card-link"><a href="${attr(ctx.href(c.href))}">${escapeHtml(c.linkLabel)}</a></p>` : ''
         }</article>`,
     )
@@ -117,7 +118,11 @@ export function renderBlocks(blocks, ctx) {
     if (b && typeof b === 'object' && b.h2 !== undefined) {
       close();
       const id = b.id || slugify(b.h2);
-      out.push(`<section class="block" aria-labelledby="${id}">`, `<h2 id="${id}">${inlineHtml(b.h2, ctx)}</h2>`);
+      out.push(
+        `<section class="block" aria-labelledby="${id}">`,
+        b.kicker ? `<p class="kicker">${escapeHtml(b.kicker)}</p>` : '',
+        `<h2 id="${id}">${inlineHtml(b.h2, ctx)}</h2>`,
+      );
       open = true;
       continue;
     }

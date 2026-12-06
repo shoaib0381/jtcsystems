@@ -94,11 +94,24 @@ function pageHeader(page, ctx) {
         .map(([strong, text]) => `<li><strong>${escapeHtml(strong)}</strong><span>${escapeHtml(text)}</span></li>`)
         .join('')}</ul>`
     : '';
-  return `<header class="page-header">
-<h1>${escapeHtml(page.h1)}</h1>
+  let h1 = escapeHtml(page.h1);
+  if (page.h1Accent) {
+    const accent = escapeHtml(page.h1Accent);
+    h1 = h1.replace(accent, `<span class="gradient-text">${accent}</span>`);
+  }
+  const copy = `<h1>${h1}</h1>
 ${page.lead ? `<p class="lead">${inlineHtml(page.lead, ctx)}</p>` : ''}
 ${page.meta ? `<p class="page-meta">${inlineHtml(page.meta, ctx)}</p>` : ''}
-${page.hero?.actions ? actionsHtml(page.hero.actions, ctx) : ''}
+${page.hero?.actions ? actionsHtml(page.hero.actions, ctx) : ''}`;
+  if (page.hero?.visual) {
+    return `<header class="page-header has-visual">
+<div class="hero-copy">${copy}</div>
+<div class="hero-visual">${page.hero.visual}</div>
+${facts}
+</header>`;
+  }
+  return `<header class="page-header">
+${copy}
 ${facts}
 </header>`;
 }
