@@ -25,7 +25,7 @@ export const SITE_CONFIG = {
   // Production origin with protocol and no trailing slash. Used for canonical
   // URLs, Open Graph, sitemap.xml, robots.txt, llms.txt and JSON-LD.
   // Can be overridden at build time with the SITE_URL environment variable.
-  DOMAIN_URL: "https://jtcsystems.ai",
+  DOMAIN_URL: "https://jtcsystems.online",
 
   // Sub-path when hosting under a folder (e.g. "/jtcsystems" for a GitHub
   // Pages project site). Leave "" for a root/custom domain.
@@ -33,8 +33,12 @@ export const SITE_CONFIG = {
   BASE_PATH: "",
 
   // --- Contact (replace placeholders before launch) -------------------------
-  CONTACT_EMAIL: "[CONTACT_EMAIL_PLACEHOLDER]",
-  FOUNDER_EMAIL: "[FOUNDER_EMAIL_PLACEHOLDER]",
+  // General, info and sales inbox (footer, contact form fallback, JSON-LD,
+  // security.txt).
+  CONTACT_EMAIL: "shoaib@jtcsystems.online",
+  FOUNDER_EMAIL: "shoaib@jtcsystems.online",
+  // Customer support inbox (contact and about pages, JSON-LD contactPoint).
+  SUPPORT_EMAIL: "shoaib@jtcsystems.online",
   PHONE_NUMBER: "[PHONE_PLACEHOLDER]",
   OFFICE_ADDRESS: "[OFFICE_ADDRESS_PLACEHOLDER]",
 

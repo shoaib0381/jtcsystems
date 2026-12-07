@@ -73,6 +73,15 @@ export function organization(ctx) {
       },
     ];
   }
+  if (ctx.has('SUPPORT_EMAIL')) {
+    (node.contactPoint ||= []).push({
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: site.SUPPORT_EMAIL,
+      availableLanguage: ['English'],
+      url: ctx.url('/contact/'),
+    });
+  }
   if (ctx.has('PHONE_NUMBER')) node.telephone = site.PHONE_NUMBER;
   if (ctx.has('OFFICE_ADDRESS')) node.address = { '@type': 'PostalAddress', streetAddress: site.OFFICE_ADDRESS };
   if (ctx.has('FOUNDING_YEAR')) node.foundingDate = String(site.FOUNDING_YEAR);

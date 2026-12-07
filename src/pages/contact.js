@@ -65,6 +65,7 @@ export default (ctx) => ({
     {
       dl: [
         ['General and sales inquiries', ctx.emailMd('CONTACT_EMAIL')],
+        ['Customer support', ctx.emailMd('SUPPORT_EMAIL')],
         ['Founder contact', ctx.emailMd('FOUNDER_EMAIL')],
         ['Phone', ctx.phoneMd()],
         ['Office address', ctx.site.OFFICE_ADDRESS],

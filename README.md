@@ -90,10 +90,11 @@ All contact details, domain and repository settings live in **`site.config.js`**
 | `COMPANY_LEGAL_NAME` | Legal entity name, used in legal pages, the footer and `Organization.legalName` |
 | `BRAND_NAME` | Public brand name, used in the header, titles and `Organization.name` |
 | `TAGLINE` | Category line, used in the footer, OG image alt text and `WebSite.description` |
-| `DOMAIN_URL` | Production origin (e.g. `https://jtcsystems.ai`), used for canonicals, OG, sitemap, robots, llms files and JSON-LD |
+| `DOMAIN_URL` | Production origin (`https://jtcsystems.online`), used for canonicals, OG, sitemap, robots, llms files and JSON-LD |
 | `BASE_PATH` | Sub-path when hosting under a folder (e.g. `/jtcsystems`). Leave `""` for a root domain |
 | `CONTACT_EMAIL` | General and sales inbox, used on contact/about pages, the footer, JSON-LD `contactPoint`, the form fallback and `security.txt` |
 | `FOUNDER_EMAIL` | Founder contact, shown on the about and contact pages |
+| `SUPPORT_EMAIL` | Customer support inbox, shown on the about and contact pages and as a `customer support` JSON-LD `contactPoint` |
 | `PHONE_NUMBER` | Phone, shown on the contact and about pages and in JSON-LD `telephone` |
 | `OFFICE_ADDRESS` | Registered or office address, shown on the contact and about pages, the footer and JSON-LD `address` |
 | `GITHUB_REPO_URL` | Repository link, used in the footer and about page |
@@ -172,8 +173,8 @@ Run `npm run build` and upload the contents of `dist/`. Pages are directory inde
 
 ## Pre-launch checklist
 
-- [ ] Replace every placeholder in `site.config.js`: `CONTACT_EMAIL`, `FOUNDER_EMAIL`, `PHONE_NUMBER`, `OFFICE_ADDRESS`, `GOVERNING_LAW`. The build prints any that remain.
-- [ ] Set `DOMAIN_URL` to the final production domain.
+- [x] Set `DOMAIN_URL` to the production domain (`https://jtcsystems.online`) and the contact, founder and support emails.
+- [ ] Replace the remaining placeholders in `site.config.js`: `PHONE_NUMBER`, `OFFICE_ADDRESS`, `GOVERNING_LAW`. The build prints any that remain.
 - [ ] Set `DEMO_FORM_ENDPOINT` so demo requests reach a real inbox or CRM.
 - [ ] Have qualified counsel review the **Privacy Policy** and **Terms of Service** for your entity, jurisdiction and actual data practices.
 - [ ] Confirm that the technology and architecture descriptions (Claude API usage, AWS services, API endpoints, security controls) match what is actually deployed, and update the page copy if anything differs.
