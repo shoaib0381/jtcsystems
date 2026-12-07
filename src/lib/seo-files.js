@@ -90,7 +90,10 @@ Key facts:
 - AI and cloud: agent reasoning on Anthropic Claude models (Claude API or Amazon Bedrock), bounded by a deterministic rules engine and econometric priors; reference architecture on AWS (Amazon S3, Amazon ECS and EC2, AWS Lambda, Amazon RDS for PostgreSQL with pgvector).
 - Privacy: synthetic agents contain no personally identifiable information; client data is isolated per customer and never used to train shared models.
 - Website: ${ctx.url('/')}
-
+${ctx
+  .socialLinks()
+  .map((s) => `- ${s.label}: ${s.url}\n`)
+  .join('')}
 ## Pages
 
 ${main.map(line).join('\n')}

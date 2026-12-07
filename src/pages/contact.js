@@ -69,6 +69,7 @@ export default (ctx) => ({
         ['Founder contact', ctx.emailMd('FOUNDER_EMAIL')],
         ['Phone', ctx.phoneMd()],
         ['Office address', ctx.site.OFFICE_ADDRESS],
+        ...ctx.socialLinks().map((s) => [s.label, `[${s.display}](${s.url})`]),
       ],
     },
 

@@ -99,7 +99,7 @@ All contact details, domain and repository settings live in **`site.config.js`**
 | `OFFICE_ADDRESS` | Registered or office address as displayed on the contact, about and legal pages and the footer |
 | `ADDRESS_STREET`, `ADDRESS_LOCALITY`, `ADDRESS_REGION`, `ADDRESS_POSTAL_CODE`, `ADDRESS_COUNTRY` | The same address split into parts for the JSON-LD `PostalAddress` (country as a two-letter ISO code) |
 | `GITHUB_REPO_URL` | Repository link, used in the footer and about page |
-| `SOCIAL_PROFILES` | Array of official profile URLs, used for `Organization.sameAs` |
+| `SOCIAL_PROFILES` | Array of official profile URLs (currently LinkedIn), used for `Organization.sameAs`, the footer, the contact and about pages, and `llms.txt` |
 | `TWITTER_HANDLE` | `@handle`, used for `twitter:site` |
 | `DEMO_FORM_ENDPOINT` | POST URL from a form service (Formspree, Basin, HubSpot, Netlify Forms, your API). When empty, the form falls back to `mailto:CONTACT_EMAIL` |
 | `GOVERNING_LAW` | Jurisdiction clause in the Terms of Service |

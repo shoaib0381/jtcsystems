@@ -53,9 +53,10 @@ export const SITE_CONFIG = {
 
   // --- Code & profiles ------------------------------------------------------
   GITHUB_REPO_URL: "https://github.com/shoaib0381/jtcsystems",
-  // Official company profiles for Organization.sameAs, e.g.
-  // ["https://www.linkedin.com/company/your-company", "https://x.com/yourhandle"]
-  SOCIAL_PROFILES: [],
+  // Official company profiles. Used for Organization.sameAs (JSON-LD), the
+  // footer, the contact and about pages, and llms.txt. Add more as needed,
+  // e.g. "https://x.com/yourhandle".
+  SOCIAL_PROFILES: ["https://www.linkedin.com/company/jtc-systems/"],
   // X/Twitter handle including "@", e.g. "@jtcsystems". Leave "" to omit.
   TWITTER_HANDLE: "",
 

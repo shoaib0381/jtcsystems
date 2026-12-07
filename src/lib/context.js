@@ -16,6 +16,16 @@ const PLACEHOLDER_KEYS = [
   'GOVERNING_LAW',
 ];
 
+const SOCIAL_LABELS = {
+  'linkedin.com': 'LinkedIn',
+  'x.com': 'X',
+  'twitter.com': 'X',
+  'facebook.com': 'Facebook',
+  'instagram.com': 'Instagram',
+  'youtube.com': 'YouTube',
+  'github.com': 'GitHub',
+};
+
 export function createContext() {
   const site = { ...SITE_CONFIG };
   const origin = String(process.env.SITE_URL || site.DOMAIN_URL).replace(/\/+$/, '');
@@ -50,6 +60,17 @@ export function createContext() {
         ? `[${site.PHONE_NUMBER}](tel:${site.PHONE_NUMBER.replace(/[^+\d]/g, '')})`
         : site.PHONE_NUMBER,
     githubMd: () => (has('GITHUB_REPO_URL') ? `[${site.GITHUB_REPO_URL.replace(/^https?:\/\//, '')}](${site.GITHUB_REPO_URL})` : site.GITHUB_REPO_URL),
+
+    /** Official profiles from SOCIAL_PROFILES as {label, url, display}. */
+    socialLinks: () =>
+      (site.SOCIAL_PROFILES || []).filter(Boolean).map((url) => {
+        const host = new URL(url).hostname.replace(/^www\./, '');
+        return {
+          url,
+          label: SOCIAL_LABELS[host] || host,
+          display: url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''),
+        };
+      }),
 
     /** Config keys still holding placeholder values. */
     placeholders: () => PLACEHOLDER_KEYS.filter((k) => !has(k)),

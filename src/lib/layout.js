@@ -120,6 +120,10 @@ function siteFooter(ctx) {
   const { site } = ctx;
   const li = (href, label) => `<li><a href="${escapeHtml(ctx.href(href))}">${escapeHtml(label)}</a></li>`;
   const github = ctx.has('GITHUB_REPO_URL') ? li(site.GITHUB_REPO_URL, 'GitHub') : '';
+  const social = ctx
+    .socialLinks()
+    .map((s) => `<li><a href="${escapeHtml(s.url)}" rel="me noopener">${escapeHtml(s.label)}</a></li>`)
+    .join('');
   return `<footer class="site-footer">
 <div class="container footer-grid">
 <div class="footer-brand">
@@ -128,7 +132,7 @@ function siteFooter(ctx) {
 <p>${inlineHtml(ctx.emailMd('CONTACT_EMAIL'), ctx)}</p>
 </div>
 <nav aria-labelledby="footer-platform"><h2 class="footer-heading" id="footer-platform">Platform</h2><ul>${li('/technology/', 'Technology')}${li('/solutions/', 'Solutions')}${li('/faq/', 'FAQ Knowledge Base')}${li('/contact/#api-access', 'API Access')}</ul></nav>
-<nav aria-labelledby="footer-company"><h2 class="footer-heading" id="footer-company">Company</h2><ul>${li('/about/', 'About')}${li('/contact/', 'Contact')}${li('/privacy-policy/', 'Privacy Policy')}${li('/terms-of-service/', 'Terms of Service')}</ul></nav>
+<nav aria-labelledby="footer-company"><h2 class="footer-heading" id="footer-company">Company</h2><ul>${li('/about/', 'About')}${li('/contact/', 'Contact')}${social}${li('/privacy-policy/', 'Privacy Policy')}${li('/terms-of-service/', 'Terms of Service')}</ul></nav>
 <nav aria-labelledby="footer-resources"><h2 class="footer-heading" id="footer-resources">Resources</h2><ul>${li('/llms.txt', 'llms.txt')}${li('/llms-full.txt', 'llms-full.txt')}${li('/sitemap.xml', 'Sitemap')}${github}</ul></nav>
 </div>
 <div class="container footer-bottom">
