@@ -39,7 +39,7 @@ export const SITE_CONFIG = {
   // Founder's direct address (contact and about pages).
   FOUNDER_EMAIL: "shoaib@jtcsystems.online",
   // Customer support inbox (contact and about pages, JSON-LD contactPoint).
-  SUPPORT_EMAIL: "supports@jtcsystems.online",
+  SUPPORT_EMAIL: "support@jtcsystems.online",
   PHONE_NUMBER: "+9231718192021",
   // Full address as displayed on the site.
   OFFICE_ADDRESS: "Mall Road, Lahore 54000, Pakistan",
