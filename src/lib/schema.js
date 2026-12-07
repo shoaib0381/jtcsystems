@@ -83,7 +83,20 @@ export function organization(ctx) {
     });
   }
   if (ctx.has('PHONE_NUMBER')) node.telephone = site.PHONE_NUMBER;
-  if (ctx.has('OFFICE_ADDRESS')) node.address = { '@type': 'PostalAddress', streetAddress: site.OFFICE_ADDRESS };
+  if (ctx.has('OFFICE_ADDRESS')) {
+    const parts = {
+      streetAddress: site.ADDRESS_STREET,
+      addressLocality: site.ADDRESS_LOCALITY,
+      addressRegion: site.ADDRESS_REGION,
+      postalCode: site.ADDRESS_POSTAL_CODE,
+      addressCountry: site.ADDRESS_COUNTRY,
+    };
+    const filled = Object.fromEntries(Object.entries(parts).filter(([, v]) => v && String(v).trim()));
+    node.address = {
+      '@type': 'PostalAddress',
+      ...(Object.keys(filled).length ? filled : { streetAddress: site.OFFICE_ADDRESS }),
+    };
+  }
   if (ctx.has('FOUNDING_YEAR')) node.foundingDate = String(site.FOUNDING_YEAR);
   const sameAs = (site.SOCIAL_PROFILES || []).filter(Boolean);
   if (sameAs.length) node.sameAs = sameAs;

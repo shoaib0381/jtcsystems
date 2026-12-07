@@ -96,7 +96,8 @@ All contact details, domain and repository settings live in **`site.config.js`**
 | `FOUNDER_EMAIL` | Founder contact, shown on the about and contact pages |
 | `SUPPORT_EMAIL` | Customer support inbox, shown on the about and contact pages and as a `customer support` JSON-LD `contactPoint` |
 | `PHONE_NUMBER` | Phone, shown on the contact and about pages and in JSON-LD `telephone` |
-| `OFFICE_ADDRESS` | Registered or office address, shown on the contact and about pages, the footer and JSON-LD `address` |
+| `OFFICE_ADDRESS` | Registered or office address as displayed on the contact, about and legal pages and the footer |
+| `ADDRESS_STREET`, `ADDRESS_LOCALITY`, `ADDRESS_REGION`, `ADDRESS_POSTAL_CODE`, `ADDRESS_COUNTRY` | The same address split into parts for the JSON-LD `PostalAddress` (country as a two-letter ISO code) |
 | `GITHUB_REPO_URL` | Repository link, used in the footer and about page |
 | `SOCIAL_PROFILES` | Array of official profile URLs, used for `Organization.sameAs` |
 | `TWITTER_HANDLE` | `@handle`, used for `twitter:site` |
@@ -173,8 +174,8 @@ Run `npm run build` and upload the contents of `dist/`. Pages are directory inde
 
 ## Pre-launch checklist
 
-- [x] Set `DOMAIN_URL` to the production domain (`https://jtcsystems.online`) and the contact, founder and support emails.
-- [ ] Replace the remaining placeholders in `site.config.js`: `PHONE_NUMBER`, `OFFICE_ADDRESS`, `GOVERNING_LAW`. The build prints any that remain.
+- [x] Set `DOMAIN_URL` to the production domain (`https://jtcsystems.online`) and the info, support and founder emails.
+- [x] Set `PHONE_NUMBER`, `OFFICE_ADDRESS` and `GOVERNING_LAW`. The build prints any placeholder that remains.
 - [ ] Set `DEMO_FORM_ENDPOINT` so demo requests reach a real inbox or CRM.
 - [ ] Have qualified counsel review the **Privacy Policy** and **Terms of Service** for your entity, jurisdiction and actual data practices.
 - [ ] Confirm that the technology and architecture descriptions (Claude API usage, AWS services, API endpoints, security controls) match what is actually deployed, and update the page copy if anything differs.

@@ -32,15 +32,24 @@ export const SITE_CONFIG = {
   // Can be overridden at build time with the BASE_PATH environment variable.
   BASE_PATH: "",
 
-  // --- Contact (replace placeholders before launch) -------------------------
+  // --- Contact --------------------------------------------------------------
   // General, info and sales inbox (footer, contact form fallback, JSON-LD,
   // security.txt).
-  CONTACT_EMAIL: "shoaib@jtcsystems.online",
+  CONTACT_EMAIL: "info@jtcsystems.online",
+  // Founder's direct address (contact and about pages).
   FOUNDER_EMAIL: "shoaib@jtcsystems.online",
   // Customer support inbox (contact and about pages, JSON-LD contactPoint).
-  SUPPORT_EMAIL: "shoaib@jtcsystems.online",
-  PHONE_NUMBER: "[PHONE_PLACEHOLDER]",
-  OFFICE_ADDRESS: "[OFFICE_ADDRESS_PLACEHOLDER]",
+  SUPPORT_EMAIL: "supports@jtcsystems.online",
+  PHONE_NUMBER: "+9231718192021",
+  // Full address as displayed on the site.
+  OFFICE_ADDRESS: "Mall Road, Lahore 54000, Pakistan",
+  // The same address split into parts for JSON-LD PostalAddress (local SEO).
+  // Leave any part "" to omit it.
+  ADDRESS_STREET: "Mall Road",
+  ADDRESS_LOCALITY: "Lahore",
+  ADDRESS_REGION: "Punjab",
+  ADDRESS_POSTAL_CODE: "54000",
+  ADDRESS_COUNTRY: "PK", // ISO 3166-1 alpha-2
 
   // --- Code & profiles ------------------------------------------------------
   GITHUB_REPO_URL: "https://github.com/shoaib0381/jtcsystems",
@@ -58,7 +67,7 @@ export const SITE_CONFIG = {
   // --- Legal ----------------------------------------------------------------
   // Governing law / jurisdiction for the Terms of Service, e.g.
   // "the State of Delaware, United States".
-  GOVERNING_LAW: "[GOVERNING_LAW_PLACEHOLDER]",
+  GOVERNING_LAW: "Pakistan",
   // Effective date shown on the Privacy Policy and Terms (YYYY-MM-DD).
   LEGAL_EFFECTIVE_DATE: "2026-12-07",
 
